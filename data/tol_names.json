@@ -1,0 +1,888 @@
+{
+"Sacura margaritacea": [
+[
+"Animalia Chordata Actinopterygii Perciformes Serranidae Sacura margaritacea",
+"Cherry Anthias"
+]
+],
+"Gorgasia preclara": [
+[
+"Animalia Chordata Actinopterygii Anguilliformes Congridae Gorgasia preclara",
+"Splendid garden eel"
+]
+],
+"Heteroconger hassi": [
+[
+"Animalia Chordata Actinopterygii Anguilliformes Congridae Heteroconger hassi",
+"Spotted Garden Eel"
+]
+],
+"Amphiprion ocellaris": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacentridae Amphiprion ocellaris",
+"clown anemonefish"
+]
+],
+"Zebrasoma flavescens": [
+[
+"Animalia Chordata Actinopterygii Perciformes Acanthuridae Zebrasoma flavescens",
+"yellow tang"
+],
+[
+"Animalia Chordata Actinopterygii Acanthuriformes Acanthuridae Zebrasoma flavescens",
+"yellow tang"
+]
+],
+"Epinephelus lanceolatus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Serranidae Epinephelus lanceolatus",
+"Giant Grouper"
+]
+],
+"Cheilinus undulatus": [
+[
+"Animalia Chordata Actinopterygii Labriformes Labridae Cheilinus undulatus",
+"tapiro"
+]
+],
+"Chelonia mydas": [
+[
+"Animalia Chordata Reptilia Testudines Cheloniidae Chelonia mydas",
+"common green sea turtle"
+]
+],
+"Microcanthus strigatus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Kyphosidae Microcanthus strigatus",
+"stripey"
+],
+[
+"Animalia Chordata Actinopterygii Centrarchiformes Microcanthidae Microcanthus strigatus",
+"stripey"
+]
+],
+"Gymnothorax kidako": [
+[
+"Animalia Chordata Actinopterygii Anguilliformes Muraenidae Gymnothorax kidako",
+"Kidako moray"
+]
+],
+"Saccharina japonica": [
+[
+"Chromista Phaeophyta Phaeophyceae Laminariales Laminariaceae Saccharina japonica",
+"Kombu"
+]
+],
+"Sardinops melanostictus": [
+[
+"Animalia Chordata Actinopterygii Clupeiformes Clupeidae Sardinops sagax",
+"Pacific sardine"
+]
+],
+"Bathytoshia brevicaudata": [
+[
+"Animalia Chordata Chondrichthyes Myliobatiformes Dasyatidae Bathytoshia brevicaudata",
+"Smooth Stingray"
+],
+[
+"Animalia Chordata Elasmobranchii Myliobatiformes Dasyatidae Bathytoshia brevicaudata",
+"Smooth Stingray"
+]
+],
+"Sphyrna lewini": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Sphyrnidae Sphyrna lewini",
+"scalloped hammerhead"
+]
+],
+"Myliobatis tobijei": [
+[
+"Animalia Chordata Chondrichthyes Myliobatiformes Myliobatidae Myliobatis tobijei",
+"Kite Ray"
+]
+],
+"Parapriacanthus ransonneti": [
+[
+"Animalia Chordata Actinopterygii Pempheriformes Pempheridae Parapriacanthus ransonneti",
+"Golden sweeper"
+]
+],
+"Carcharias taurus": [
+[
+"Animalia Chordata Chondrichthyes Lamniformes Odontaspididae Carcharias taurus",
+"sand tiger"
+],
+[
+"Animalia Chordata Elasmobranchii Lamniformes Odontaspididae Carcharias taurus",
+"sand tiger"
+]
+],
+"Gephyroberyx japonicus": [
+[
+"Animalia Chordata Actinopterygii Trachichthyiformes Trachichthyidae Gephyroberyx japonicus",
+"Big Roughy"
+]
+],
+"Monocentris japonica": [
+[
+"Animalia Chordata Actinopterygii Trachichthyiformes Monocentridae Monocentris japonica",
+"Japanese pineconefish"
+]
+],
+"Macrocheira kaempferi": [
+[
+"Animalia Arthropoda Malacostraca Decapoda Inachidae Macrocheira kaempferi",
+"Japanese Spider Crab"
+]
+],
+"Aurelia coerulea": [
+[
+"Animalia Cnidaria Scyphozoa Semaeostomeae Ulmaridae Aurelia coerulea",
+"Asian moon jellyfish"
+]
+],
+"Bolinopsis mikado": [
+[
+"Animalia Ctenophora Tentaculata Lobata Bolinopsidae Bolinopsis mikado",
+""
+]
+],
+"Odobenus rosmarus": [
+[
+"Animalia Chordata Mammalia Carnivora Odobenidae Odobenus rosmarus",
+"Pacific walrus"
+]
+],
+"Otaria byronia": [
+[
+"Animalia Chordata Mammalia Carnivora Otariidae Otaria byronia",
+"South American sea lion"
+]
+],
+"Zalophus californianus": [
+[
+"Animalia Chordata Mammalia Carnivora Otariidae Zalophus californianus",
+"California sea lion"
+]
+],
+"Halichoerus grypus": [
+[
+"Animalia Chordata Mammalia Carnivora Phocidae Halichoerus grypus",
+"Baltic gray seal"
+]
+],
+"Phoca vitulina": [
+[
+"Animalia Chordata Mammalia Carnivora Phocidae Phoca vitulina",
+"Pacific harbor seal"
+]
+],
+"Pygoscelis adeliae": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis adeliae",
+"Adelie Penguin"
+]
+],
+"Aptenodytes patagonicus": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Aptenodytes patagonicus",
+"King Penguin"
+]
+],
+"Pygoscelis papua": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis papua",
+"Gentoo Penguin"
+]
+],
+"Pygoscelis antarcticus": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis antarcticus",
+"Chinstrap Penguin"
+]
+],
+"Spheniscus demersus": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Spheniscus demersus",
+"African Penguin"
+]
+],
+"Delphinapterus leucas": [
+[
+"Animalia Chordata Mammalia Cetacea Monodontidae Delphinapterus leucas",
+"Beluga"
+]
+],
+"Tursiops truncatus": [
+[
+"Animalia Chordata Mammalia Artiodactyla Delphinidae Tursiops truncatus",
+"Bottlenose Dolphin"
+],
+[
+"Animalia Chordata Mammalia Cetacea Delphinidae Tursiops truncatus",
+"Bottlenose Dolphin"
+]
+],
+"Lagenorhynchus obliquidens": [
+[
+"Animalia Chordata Mammalia Cetacea Delphinidae Lagenorhynchus obliquidens",
+"Pacific White-sided Dolphin"
+]
+],
+"Aonyx cinereus": [
+[
+"Animalia Chordata Mammalia Carnivora Mustelidae Aonyx cinerea",
+"asian small-clawed otter"
+]
+],
+"Ailurus fulgens": [
+[
+"Animalia Chordata Mammalia Carnivora Ailuridae Ailurus fulgens",
+"Himalayan Red Panda"
+]
+],
+"Hydrochoerus hydrochaeris": [
+[
+"Animalia Chordata Mammalia Rodentia Caviidae Hydrochoerus hydrochaeris",
+"Capybara"
+]
+],
+"Dolichotis patagonum": [
+[
+"Animalia Chordata Mammalia Rodentia Caviidae Dolichotis patagonum",
+"Patagonian Cavy"
+]
+],
+"Cynomys ludovicianus": [
+[
+"Animalia Chordata Mammalia Rodentia Sciuridae Cynomys ludovicianus",
+"Arizona black-tailed prairie dog"
+]
+],
+"Pygocentrus nattereri": [
+[
+"Animalia Chordata Actinopterygii Characiformes Serrasalmidae Pygocentrus nattereri",
+"Red-bellied Piranha"
+]
+],
+"Kryptopterus vitreolus": [
+[
+"Animalia Chordata Actinopterygii Siluriformes Siluridae Kryptopterus vitreolus",
+"Glass Catfish"
+]
+],
+"Phenacogrammus interruptus": [
+[
+"Animalia Chordata Actinopterygii Characiformes Alestidae Phenacogrammus interruptus",
+"Congo tetra"
+]
+],
+"Bubo africanus": [
+[
+"Animalia Chordata Aves Strigiformes Strigidae Bubo africanus",
+"Spotted Eagle-Owl"
+]
+],
+"Ara ararauna": [
+[
+"Animalia Chordata Aves Psittaciformes Psittacidae Ara ararauna",
+"Blue-and-yellow Macaw"
+]
+],
+"Parabuteo unicinctus": [
+[
+"Animalia Chordata Aves Accipitriformes Accipitridae Parabuteo unicinctus",
+"Harris' Hawk"
+]
+],
+"Chirolophis japonicus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Stichaeidae Chirolophis japonicus",
+"Japanese Warbonnet"
+]
+],
+"Pinctada fucata": [
+[
+"Animalia Mollusca Bivalvia Ostreida Margaritidae Pinctada imbricata",
+"Atlantic pearl-oyster"
+]
+],
+"Pagrus major": [
+[
+"Animalia Chordata Actinopterygii Spariformes Sparidae Pagrus major",
+"Red Sea Bream"
+]
+],
+"Mitsukurina owstoni": [
+[
+"Animalia Chordata Chondrichthyes Lamniformes Mitsukurinidae Mitsukurina owstoni",
+"goblin shark"
+]
+],
+"Chlamydoselachus anguineus": [
+[
+"Animalia Chordata Chondrichthyes Hexanchiformes Chlamydoselachidae Chlamydoselachus anguineus",
+"frill shark"
+]
+],
+"Opisthoteuthis depressa": [
+[
+"Animalia Mollusca Cephalopoda Octopoda Opisthoteuthidae Opisthoteuthis depressa",
+"Japanese Flapjack Octopus"
+]
+],
+"Bathynomus giganteus": [
+[
+"Animalia Arthropoda Malacostraca Isopoda Cirolanidae Bathynomus giganteus",
+"Giant Isopod"
+]
+],
+"Carcharhinus melanopterus": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Carcharhinidae Carcharhinus melanopterus",
+"blacktip reef shark"
+]
+],
+"Triakis scyllium": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Triakidae Triakis scyllium",
+"banded houndshark"
+]
+],
+"Mustelus manazo": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Triakidae Mustelus manazo",
+"starspotted smooth-hound"
+]
+],
+"Heterodontus japonicus": [
+[
+"Animalia Chordata Chondrichthyes Heterodontiformes Heterodontidae Heterodontus japonicus",
+"Japanese bullhead shark"
+]
+],
+"Galeocerdo cuvier": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Carcharhinidae Galeocerdo cuvier",
+"tiger shark"
+]
+],
+"Chiloscyllium punctatum": [
+[
+"Animalia Chordata Chondrichthyes Orectolobiformes Hemiscylliidae Chiloscyllium punctatum",
+"brownbanded bambooshark"
+]
+],
+"Hemiscyllium ocellatum": [
+[
+"Animalia Chordata Chondrichthyes Orectolobiformes Hemiscylliidae Hemiscyllium ocellatum",
+"epaulette shark"
+]
+],
+"Squatina japonica": [
+[
+"Animalia Chordata Chondrichthyes Squatiniformes Squatinidae Squatina japonica",
+"Japanese angelfish"
+]
+],
+"Carcharhinus plumbeus": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Carcharhinidae Carcharhinus plumbeus",
+"sandbar shark"
+]
+],
+"Carcharhinus brevipinna": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Carcharhinidae Carcharhinus brevipinna",
+"spinner shark"
+]
+],
+"Parapristipoma trilineatum": [
+[
+"Animalia Chordata Actinopterygii Lutjaniformes Haemulidae Parapristipoma trilineatum",
+"Chicken Grunt"
+]
+],
+"Castor canadensis": [
+[
+"Animalia Chordata Mammalia Rodentia Castoridae Castor canadensis",
+"American Beaver"
+]
+],
+"Carettochelys insculpta": [
+[
+"Animalia Chordata Reptilia Testudines Carettochelyidae Carettochelys insculpta",
+"Fly River Turtle"
+]
+],
+"Geochelone elegans": [
+[
+"Animalia Chordata Reptilia Testudines Testudinidae Geochelone elegans",
+"Indian Star Tortoise"
+]
+],
+"Dendrobates leucomelas": [
+[
+"Animalia Chordata Amphibia Anura Dendrobatidae Dendrobates leucomelas",
+"Yellow-headed Poison Frog"
+]
+],
+"Dendrobates auratus": [
+[
+"Animalia Chordata Amphibia Anura Dendrobatidae Dendrobates auratus",
+"Dart Poison Frog"
+]
+],
+"Spheniscus magellanicus": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Spheniscus magellanicus",
+"Magellanic Penguin"
+]
+],
+"Eptatretus burgeri": [
+[
+"Animalia Chordata Myxini Myxiniformes Myxinidae Eptatretus burgeri",
+"Inshore Hagfish"
+]
+],
+"Cirrhigaleus barbifer": [
+[
+"Animalia Chordata Chondrichthyes Squaliformes Squalidae Cirrhigaleus barbifer",
+"Mandarin dogfish"
+]
+],
+"Catostylus mosaicus": [
+[
+"Animalia Cnidaria Scyphozoa Rhizostomeae Catostylidae Catostylus mosaicus",
+"Jelly Blubber"
+]
+],
+"Porpita porpita": [
+[
+"Animalia Cnidaria Hydrozoa Anthoathecata Porpitidae Porpita porpita",
+"blue button"
+]
+],
+"Nuchequula nuchalis": [
+[
+"Animalia Chordata Actinopterygii Chaetodontiformes Leiognathidae Nuchequula nuchalis",
+"Ponyfish"
+]
+],
+"Sebastes oblongus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Sebastidae Sebastes oblongus",
+"Oblong Rockfish"
+]
+],
+"Ptereleotris hanae": [
+[
+"Animalia Chordata Actinopterygii Gobiiformes Gobiidae Ptereleotris hanae",
+"Threadfin Dartfish"
+]
+],
+"Euplectella aspergillum": [
+[
+"Animalia Porifera Hexactinellida Lyssacinosida Euplectellidae Euplectella aspergillum",
+"Venus's Flower Basket"
+]
+],
+"Chaetodon melannotus": [
+[
+"Animalia Chordata Actinopterygii Chaetodontiformes Chaetodontidae Chaetodon melannotus",
+"blackbacked butterflyfish"
+]
+],
+"Chaetodon ephippium": [
+[
+"Animalia Chordata Actinopterygii Chaetodontiformes Chaetodontidae Chaetodon ephippium",
+"blackclothed butterflyfish"
+]
+],
+"Chaetodon lunula": [
+[
+"Animalia Chordata Actinopterygii Chaetodontiformes Chaetodontidae Chaetodon lunula",
+"redstriped butterflyfish"
+]
+],
+"Pomacanthus imperator": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacanthidae Pomacanthus imperator",
+"emperor angelfish"
+]
+],
+"Pseudanthias squamipinnis": [
+[
+"Animalia Chordata Actinopterygii Perciformes Serranidae Pseudanthias squamipinnis",
+"Scalefin Anthias"
+]
+],
+"Epinephelus coioides": [
+[
+"Animalia Chordata Actinopterygii Perciformes Serranidae Epinephelus coioides",
+"orange-spotted grouper"
+]
+],
+"Labroides dimidiatus": [
+[
+"Animalia Chordata Actinopterygii Labriformes Labridae Labroides dimidiatus",
+"cleaner fish"
+],
+[
+"Animalia Chordata Actinopterygii Perciformes Labridae Labroides dimidiatus",
+"cleaner fish"
+]
+],
+"Aluterus scriptus": [
+[
+"Animalia Chordata Actinopterygii Tetraodontiformes Monacanthidae Aluterus scriptus",
+"scrawled filefish"
+]
+],
+"Gymnomuraena zebra": [
+[
+"Animalia Chordata Actinopterygii Anguilliformes Muraenidae Gymnomuraena zebra",
+"zebra moray"
+]
+],
+"Echeneis naucrates": [
+[
+"Animalia Chordata Actinopterygii Carangiformes Echeneidae Echeneis naucrates",
+"sharksucker"
+]
+],
+"Antennarius commerson": [
+[
+"Animalia Chordata Actinopterygii Lophiiformes Antennariidae Antennarius commerson",
+"Commerson's frogfish"
+]
+],
+"Ostracion rhinorhynchos": [
+[
+"Animalia Chordata Actinopterygii Tetraodontiformes Ostraciidae Ostracion rhinorhynchos",
+"horn-nosed boxfish"
+]
+],
+"Uraspis helvola": [
+[
+"Animalia Chordata Actinopterygii Carangiformes Carangidae Uraspis helvola",
+"whitemouth jack"
+]
+],
+"Alectis ciliaris": [
+[
+"Animalia Chordata Actinopterygii Carangiformes Carangidae Alectis ciliaris",
+"African pompano"
+]
+],
+"Peristedion orientale": [
+[
+"Animalia Chordata Actinopterygii Perciformes Peristediidae Peristedion orientale",
+"oriental searobin"
+]
+],
+"Metacrinus rotundus": [
+[
+"Animalia Echinodermata Crinoidea Isocrinida Isselicrinidae Metacrinus rotundus",
+"japanese sea lily"
+]
+],
+"Stegostoma tigrinum": [
+[
+"Animalia Chordata Chondrichthyes Orectolobiformes Stegostomatidae Stegostoma tigrinum",
+"Zebra Shark"
+]
+],
+"Cephaloscyllium umbratile": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Scyliorhinidae Cephaloscyllium umbratile",
+"Japanese Swellshark"
+]
+],
+"Negaprion acutidens": [
+[
+"Animalia Chordata Chondrichthyes Carcharhiniformes Carcharhinidae Negaprion acutidens",
+"sicklefin lemon shark"
+]
+],
+"Chrysiptera parasema": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacentridae Chrysiptera parasema",
+"Goldtail Demoiselle"
+]
+],
+"Dascyllus melanurus": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacentridae Dascyllus melanurus",
+"blacktail humbug"
+]
+],
+"Dascyllus aruanus": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacentridae Dascyllus aruanus",
+"banded humbug"
+]
+],
+"Aspasma minima": [
+[
+"Animalia Chordata Actinopterygii Gobiesociformes Gobiesocidae Aspasma minima",
+""
+]
+],
+"Phoenicopterus chilensis": [
+[
+"Animalia Chordata Aves Phoenicopteriformes Phoenicopteridae Phoenicopterus chilensis",
+"Chilean Flamingo"
+]
+],
+"Phoenicopterus ruber": [
+[
+"Animalia Chordata Aves Phoenicopteriformes Phoenicopteridae Phoenicopterus ruber",
+"American Flamingo"
+]
+],
+"Chrysaora pacifica": [
+[
+"Animalia Cnidaria Scyphozoa Semaeostomeae Pelagiidae Chrysaora pacifica",
+"Japanese Sea Nettle"
+]
+],
+"Sanderia malayensis": [
+[
+"Animalia Cnidaria Scyphozoa Semaeostomeae Pelagiidae Sanderia malayensis",
+"Amakusa Jelly"
+]
+],
+"Cyanea capillata": [
+[
+"Animalia Cnidaria Scyphozoa Semaeostomeae Cyaneidae Cyanea capillata",
+"lion's mane"
+]
+],
+"Spirocodon saltatrix": [
+[
+"Animalia Cnidaria Hydrozoa Anthoathecata Corynidae Spirocodon saltatrix",
+"Hairy Jelly"
+]
+],
+"Gonionemus vertens": [
+[
+"Animalia Cnidaria Hydrozoa Limnomedusae Olindiidae Gonionemus vertens",
+"clinging jellyfish"
+]
+],
+"Mertensia ovum": [
+[
+"Animalia Ctenophora Tentaculata Cydippida Mertensiidae Mertensia ovum",
+"Arctic comb jelly"
+]
+],
+"Cotylorhiza tuberculata": [
+[
+"Animalia Cnidaria Scyphozoa Rhizostomeae Cepheidae Cotylorhiza tuberculata",
+"Fried Egg Jellyfish"
+]
+],
+"Olindias formosus": [
+[
+"Animalia Cnidaria Hydrozoa Limnomedusae Olindiidae Olindias formosus",
+"Flower Hat Jelly"
+]
+],
+"Mastigias papua": [
+[
+"Animalia Cnidaria Scyphozoa Rhizostomeae Mastigiidae Mastigias papua",
+"Spotted Jellyfish"
+]
+],
+"Beroe abyssicola": [
+[
+"Animalia Ctenophora Nuda Beroida Beroidae Beroe abyssicola",
+"Abyssal Comb Jelly"
+]
+],
+"Hymenocera picta": [
+[
+"Animalia Arthropoda Malacostraca Decapoda Palaemonidae Hymenocera picta",
+"harlequin shrimp"
+]
+],
+"Cyprinus carpio": [
+[
+"Animalia Chordata Actinopterygii Cypriniformes Cyprinidae Cyprinus carpio",
+"Common Carp"
+],
+[
+"Animalia Chordata Teleostei Cypriniformes Cyprinidae Cyprinus carpio",
+"Common Carp"
+]
+],
+"Carassius auratus": [
+[
+"Animalia Chordata Actinopterygii Cypriniformes Cyprinidae Carassius auratus",
+"goldfish"
+]
+],
+"Clione elegantissima": [
+[
+"Animalia Mollusca Gastropoda Pteropoda Clionidae Clione limacina",
+"Naked Sea Butterfly"
+]
+],
+"Eumicrotremus pacificus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Cyclopteridae Eumicrotremus pacificus",
+"spotted lumpsucker"
+]
+],
+"Anarhichas orientalis": [
+[
+"Animalia Chordata Actinopterygii Perciformes Anarhichadidae Anarhichas orientalis",
+"Bering wolffish"
+]
+],
+"Phoca largha": [
+[
+"Animalia Chordata Mammalia Carnivora Phocidae Phoca largha",
+"Spotted Seal"
+]
+],
+"Eudyptes chrysocome": [
+[
+"Animalia Chordata Aves Sphenisciformes Spheniscidae Eudyptes chrysocome",
+"Rockhopper Penguin"
+]
+],
+"Coris aygula": [
+[
+"Animalia Chordata Actinopterygii Labriformes Labridae Coris aygula",
+"redthroated rainbowfish"
+]
+],
+"Paracanthurus hepatus": [
+[
+"Animalia Chordata Actinopterygii Acanthuriformes Acanthuridae Paracanthurus hepatus",
+"common surgeon"
+]
+],
+"Chromis viridis": [
+[
+"Animalia Chordata Teleostei Perciformes Pomacentridae Chromis viridis",
+"Blue-green Chromis"
+]
+],
+"Prionurus scalprum": [
+[
+"Animalia Chordata Actinopterygii Acanthuriformes Acanthuridae Prionurus scalprum",
+"Scalpel Sawtail"
+]
+],
+"Trachurus japonicus": [
+[
+"Animalia Chordata Actinopterygii Carangiformes Carangidae Trachurus japonicus",
+"Japanese Horse Mackerel"
+]
+],
+"Scomber japonicus": [
+[
+"Animalia Chordata Actinopterygii Scombriformes Scombridae Scomber japonicus",
+"chub mackerel"
+]
+],
+"Oplegnathus fasciatus": [
+[
+"Animalia Chordata Actinopterygii Centrarchiformes Oplegnathidae Oplegnathus fasciatus",
+"striped beakfish"
+]
+],
+"Plotosus japonicus": [
+[
+"Animalia Chordata Actinopterygii Siluriformes Plotosidae Plotosus japonicus",
+"Japanese Striped Eel Catfish"
+]
+],
+"Rudarius ercodes": [
+[
+"Animalia Chordata Actinopterygii Tetraodontiformes Monacanthidae Rudarius ercodes",
+"White-spotted Pygmy Filefish"
+]
+],
+"Clypeaster japonicus": [
+[
+"Animalia Echinodermata Echinoidea Clypeasteroida Clypeasteridae Clypeaster japonicus",
+""
+]
+],
+"Solen strictus": [
+[
+"Animalia Mollusca Bivalvia Adapedonta Solenidae Solen strictus",
+"gould's razor shell"
+]
+],
+"Pseudanthias elongatus": [
+[
+"Animalia Chordata Actinopterygii Perciformes Serranidae Pseudanthias elongatus",
+""
+]
+],
+"Macroramphosus scolopax": [
+[
+"Animalia Chordata Actinopterygii Syngnathiformes Centriscidae Macroramphosus scolopax",
+"longspine snipefish"
+]
+],
+"Chimaera phantasma": [
+[
+"Animalia Chordata Chondrichthyes Chimaeriformes Chimaeridae Chimaera phantasma",
+"Silver Chimaera"
+]
+],
+"Heptranchias perlo": [
+[
+"Animalia Chordata Chondrichthyes Hexanchiformes Hexanchidae Heptranchias perlo",
+"sharpnose sevengill shark"
+]
+],
+"Orectolobus japonicus": [
+[
+"Animalia Chordata Chondrichthyes Orectolobiformes Orectolobidae Orectolobus japonicus",
+"Japanese wobbegong"
+]
+],
+"Scleropages formosus": [
+[
+"Animalia Chordata Actinopterygii Osteoglossiformes Osteoglossidae Scleropages formosus",
+"Asian bonytongue"
+]
+],
+"Arapaima gigas": [
+[
+"Animalia Chordata Actinopterygii Osteoglossiformes Osteoglossidae Arapaima gigas",
+"Pirarucu"
+]
+],
+"Lateolabrax japonicus": [
+[
+"Animalia Chordata Actinopterygii Pempheriformes Lateolabracidae Lateolabrax japonicus",
+"Japanese Seabass"
+]
+],
+"Oncorhynchus kisutch": [
+[
+"Animalia Chordata Actinopterygii Salmoniformes Salmonidae Oncorhynchus kisutch",
+"coho salmon"
+]
+],
+"Oncorhynchus mykiss": [
+[
+"Animalia Chordata Actinopterygii Salmoniformes Salmonidae Oncorhynchus mykiss",
+"Eagle Lake rainbow trout"
+]
+],
+"Mola mola": [
+[
+"Animalia Chordata Actinopterygii Tetraodontiformes Molidae Mola mola",
+"ocean sunfish"
+]
+]
+}

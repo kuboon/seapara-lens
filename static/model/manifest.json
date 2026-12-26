@@ -1,0 +1,28 @@
+{
+ "version": "ae858e6a807b",
+ "bytes": 87384964,
+ "sha256": "ae858e6a807b3a19d1e1f9ecbe3cc5302badf0a6a0cddcc5d1728cdf9d28517a",
+ "source": "https://huggingface.co/Virien/naturdex-bioclip-onnx (bioclip-image-int8.onnx)",
+ "parts": [
+  {
+   "file": "part-0-ae858e6a.bin",
+   "bytes": 25165824,
+   "sha256": "9353f7c61b2a342f4b3ccda3a595d9dc732fcee251dd41fe16459a884f9631a4"
+  },
+  {
+   "file": "part-1-ae858e6a.bin",
+   "bytes": 25165824,
+   "sha256": "7daca3e8a341884a618d2f21d9de4e96474383b9994e17284e233f8ff96dad4d"
+  },
+  {
+   "file": "part-2-ae858e6a.bin",
+   "bytes": 25165824,
+   "sha256": "d7ca2a91c87657aa5188dc3af29696e80f3164a132d9ab443060a9eac51a9d9f"
+  },
+  {
+   "file": "part-3-ae858e6a.bin",
+   "bytes": 11887492,
+   "sha256": "abccea6a2b705ef7bc1514df37bc97e6399fe60b745f5bd8250fa5bfafab693a"
+  }
+ ]
+}

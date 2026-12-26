@@ -1,0 +1,7 @@
+# GitHub Pages の workflow が mise を入れて `mise run build` を呼ぶ
+[tools]
+deno = "2"
+
+[tasks.build]
+description = "配信するファイルを dist に置く"
+run = "deno task build"

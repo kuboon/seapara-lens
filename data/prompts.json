@@ -1,0 +1,956 @@
+[
+{
+"sci": "Sacura margaritacea",
+"en": "cherry bass",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Serranidae Sacura margaritacea",
+"group": false
+},
+{
+"sci": "Gorgasia preclara",
+"en": "splendid garden eel",
+"taxon": "Animalia Chordata Actinopterygii Anguilliformes Congridae Gorgasia preclara",
+"group": false
+},
+{
+"sci": "Heteroconger hassi",
+"en": "spotted garden eel",
+"taxon": "Animalia Chordata Actinopterygii Anguilliformes Congridae Heteroconger hassi",
+"group": false
+},
+{
+"sci": "Amphiprion ocellaris",
+"en": "false clown anemonefish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacentridae Amphiprion ocellaris",
+"group": false
+},
+{
+"sci": "Zebrasoma flavescens",
+"en": "yellow tang",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Acanthuridae Zebrasoma flavescens",
+"group": false
+},
+{
+"sci": "Epinephelus lanceolatus",
+"en": "giant grouper",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Serranidae Epinephelus lanceolatus",
+"group": false
+},
+{
+"sci": "Cheilinus undulatus",
+"en": "humphead wrasse",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Labridae Cheilinus undulatus",
+"group": false
+},
+{
+"sci": "Chelonia mydas",
+"en": "green sea turtle",
+"taxon": "Animalia Chordata Reptilia Testudines Cheloniidae Chelonia mydas",
+"group": false
+},
+{
+"sci": "Microcanthus strigatus",
+"en": "stripey",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Microcanthidae Microcanthus strigatus",
+"group": false
+},
+{
+"sci": "Gymnothorax kidako",
+"en": "kidako moray",
+"taxon": "Animalia Chordata Actinopterygii Anguilliformes Muraenidae Gymnothorax kidako",
+"group": false
+},
+{
+"sci": "Saccharina japonica",
+"en": "kombu",
+"taxon": "Chromista Ochrophyta Phaeophyceae Laminariales Laminariaceae Saccharina japonica",
+"group": false
+},
+{
+"sci": "Sardinops melanostictus",
+"en": "Japanese pilchard",
+"taxon": "Animalia Chordata Actinopterygii Clupeiformes Clupeidae Sardinops melanostictus",
+"group": false
+},
+{
+"sci": "Bathytoshia brevicaudata",
+"en": "pitted stingray",
+"taxon": "Animalia Chordata Elasmobranchii Myliobatiformes Dasyatidae Bathytoshia brevicaudata",
+"group": false
+},
+{
+"sci": "Sphyrna lewini",
+"en": "scalloped hammerhead",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Sphyrnidae Sphyrna lewini",
+"group": false
+},
+{
+"sci": "Myliobatis tobijei",
+"en": "Japanese eagle ray",
+"taxon": "Animalia Chordata Elasmobranchii Myliobatiformes Myliobatidae Myliobatis tobijei",
+"group": false
+},
+{
+"sci": "Parapriacanthus ransonneti",
+"en": "pigmy sweeper",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pempheridae Parapriacanthus ransonneti",
+"group": false
+},
+{
+"sci": "Carcharias taurus",
+"en": "sand tiger shark",
+"taxon": "Animalia Chordata Elasmobranchii Lamniformes Carchariidae Carcharias taurus",
+"group": false
+},
+{
+"sci": "Gephyroberyx japonicus",
+"en": "big roughy",
+"taxon": "Animalia Chordata Actinopterygii Trachichthyiformes Trachichthyidae Gephyroberyx japonicus",
+"group": false
+},
+{
+"sci": "Monocentris japonica",
+"en": "Japanese pineconefish",
+"taxon": "Animalia Chordata Actinopterygii Trachichthyiformes Monocentridae Monocentris japonica",
+"group": false
+},
+{
+"sci": "Macrocheira kaempferi",
+"en": "Japanese spider crab",
+"taxon": "Animalia Arthropoda Malacostraca Decapoda Macrocheiridae Macrocheira kaempferi",
+"group": false
+},
+{
+"sci": "Bathynomus doederleini",
+"en": "giant isopod",
+"taxon": "Animalia Arthropoda Malacostraca Isopoda Cirolanidae Bathynomus doederleini",
+"group": false
+},
+{
+"sci": "Aurelia coerulea",
+"en": "moon jellyfish",
+"taxon": "Animalia Cnidaria Scyphozoa Semaeostomeae Ulmaridae Aurelia coerulea",
+"group": false
+},
+{
+"sci": "Bolinopsis mikado",
+"en": "comb jelly",
+"taxon": "Animalia Ctenophora Tentaculata Lobata Bolinopsidae Bolinopsis mikado",
+"group": false
+},
+{
+"sci": "Odobenus rosmarus",
+"en": "walrus",
+"taxon": "Animalia Chordata Mammalia Carnivora Odobenidae Odobenus rosmarus",
+"group": false
+},
+{
+"sci": "Otaria byronia",
+"en": "South American sea lion",
+"taxon": "Animalia Chordata Mammalia Carnivora Otariidae Otaria byronia",
+"group": false
+},
+{
+"sci": "Zalophus californianus",
+"en": "California sea lion",
+"taxon": "Animalia Chordata Mammalia Carnivora Otariidae Zalophus californianus",
+"group": false
+},
+{
+"sci": "Halichoerus grypus",
+"en": "grey seal",
+"taxon": "Animalia Chordata Mammalia Carnivora Phocidae Halichoerus grypus",
+"group": false
+},
+{
+"sci": "Phoca vitulina",
+"en": "harbor seal",
+"taxon": "Animalia Chordata Mammalia Carnivora Phocidae Phoca vitulina",
+"group": false
+},
+{
+"sci": "Pygoscelis adeliae",
+"en": "Adelie penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis adeliae",
+"group": false
+},
+{
+"sci": "Aptenodytes patagonicus",
+"en": "king penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Aptenodytes patagonicus",
+"group": false
+},
+{
+"sci": "Pygoscelis papua",
+"en": "gentoo penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis papua",
+"group": false
+},
+{
+"sci": "Pygoscelis antarcticus",
+"en": "chinstrap penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Pygoscelis antarcticus",
+"group": false
+},
+{
+"sci": "Spheniscus demersus",
+"en": "African penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Spheniscus demersus",
+"group": false
+},
+{
+"sci": "Delphinapterus leucas",
+"en": "beluga whale",
+"taxon": "Animalia Chordata Mammalia Artiodactyla Monodontidae Delphinapterus leucas",
+"group": false
+},
+{
+"sci": "Tursiops truncatus",
+"en": "common bottlenose dolphin",
+"taxon": "Animalia Chordata Mammalia Artiodactyla Delphinidae Tursiops truncatus",
+"group": false
+},
+{
+"sci": "Lagenorhynchus obliquidens",
+"en": "Pacific white-sided dolphin",
+"taxon": "Animalia Chordata Mammalia Artiodactyla Delphinidae Lagenorhynchus obliquidens",
+"group": false
+},
+{
+"sci": "Aonyx cinereus",
+"en": "Asian small-clawed otter",
+"taxon": "Animalia Chordata Mammalia Carnivora Mustelidae Aonyx cinereus",
+"group": false
+},
+{
+"sci": "Ailurus fulgens",
+"en": "red panda",
+"taxon": "Animalia Chordata Mammalia Carnivora Ailuridae Ailurus fulgens",
+"group": false
+},
+{
+"sci": "Hydrochoerus hydrochaeris",
+"en": "capybara",
+"taxon": "Animalia Chordata Mammalia Rodentia Caviidae Hydrochoerus hydrochaeris",
+"group": false
+},
+{
+"sci": "Dolichotis patagonum",
+"en": "Patagonian mara",
+"taxon": "Animalia Chordata Mammalia Rodentia Caviidae Dolichotis patagonum",
+"group": false
+},
+{
+"sci": "Cynomys ludovicianus",
+"en": "black-tailed prairie dog",
+"taxon": "Animalia Chordata Mammalia Rodentia Sciuridae Cynomys ludovicianus",
+"group": false
+},
+{
+"sci": "Pygocentrus nattereri",
+"en": "red-bellied piranha",
+"taxon": "Animalia Chordata Actinopterygii Characiformes Serrasalmidae Pygocentrus nattereri",
+"group": false
+},
+{
+"sci": "Kryptopterus vitreolus",
+"en": "glass catfish",
+"taxon": "Animalia Chordata Actinopterygii Siluriformes Siluridae Kryptopterus vitreolus",
+"group": false
+},
+{
+"sci": "Phenacogrammus interruptus",
+"en": "Congo tetra",
+"taxon": "Animalia Chordata Actinopterygii Characiformes Alestidae Phenacogrammus interruptus",
+"group": false
+},
+{
+"sci": "Bubo africanus",
+"en": "spotted eagle-owl",
+"taxon": "Animalia Chordata Aves Strigiformes Strigidae Bubo africanus",
+"group": false
+},
+{
+"sci": "Ara ararauna",
+"en": "blue-and-yellow macaw",
+"taxon": "Animalia Chordata Aves Psittaciformes Psittacidae Ara ararauna",
+"group": false
+},
+{
+"sci": "Parabuteo unicinctus",
+"en": "Harris's hawk",
+"taxon": "Animalia Chordata Aves Accipitriformes Accipitridae Parabuteo unicinctus",
+"group": false
+},
+{
+"sci": "Chirolophis japonicus",
+"en": "fringed blenny",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Stichaeidae Chirolophis japonicus",
+"group": false
+},
+{
+"sci": "Pinctada fucata",
+"en": "Akoya pearl oyster",
+"taxon": "Animalia Mollusca Bivalvia Pteriida Margaritidae Pinctada fucata",
+"group": false
+},
+{
+"sci": "Pagrus major",
+"en": "red seabream",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Sparidae Pagrus major",
+"group": false
+},
+{
+"sci": "Mitsukurina owstoni",
+"en": "goblin shark",
+"taxon": "Animalia Chordata Elasmobranchii Lamniformes Mitsukurinidae Mitsukurina owstoni",
+"group": false
+},
+{
+"sci": "Chlamydoselachus anguineus",
+"en": "frilled shark",
+"taxon": "Animalia Chordata Elasmobranchii Hexanchiformes Chlamydoselachidae Chlamydoselachus anguineus",
+"group": false
+},
+{
+"sci": "Opisthoteuthis depressa",
+"en": "flapjack octopus",
+"taxon": "Animalia Mollusca Cephalopoda Octopoda Opisthoteuthidae Opisthoteuthis depressa",
+"group": false
+},
+{
+"sci": "Bathynomus giganteus",
+"en": "giant isopod",
+"taxon": "Animalia Arthropoda Malacostraca Isopoda Cirolanidae Bathynomus giganteus",
+"group": false
+},
+{
+"sci": "Carcharhinus melanopterus",
+"en": "blacktip reef shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Carcharhinidae Carcharhinus melanopterus",
+"group": false
+},
+{
+"sci": "Triakis scyllium",
+"en": "banded houndshark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Triakidae Triakis scyllium",
+"group": false
+},
+{
+"sci": "Mustelus manazo",
+"en": "starspotted smooth-hound",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Triakidae Mustelus manazo",
+"group": false
+},
+{
+"sci": "Heterodontus japonicus",
+"en": "Japanese bullhead shark",
+"taxon": "Animalia Chordata Elasmobranchii Heterodontiformes Heterodontidae Heterodontus japonicus",
+"group": false
+},
+{
+"sci": "Galeocerdo cuvier",
+"en": "tiger shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Galeocerdonidae Galeocerdo cuvier",
+"group": false
+},
+{
+"sci": "Chiloscyllium punctatum",
+"en": "brownbanded bamboo shark",
+"taxon": "Animalia Chordata Elasmobranchii Orectolobiformes Hemiscylliidae Chiloscyllium punctatum",
+"group": false
+},
+{
+"sci": "Hemiscyllium ocellatum",
+"en": "epaulette shark",
+"taxon": "Animalia Chordata Elasmobranchii Orectolobiformes Hemiscylliidae Hemiscyllium ocellatum",
+"group": false
+},
+{
+"sci": "Squatina japonica",
+"en": "Japanese angelshark",
+"taxon": "Animalia Chordata Elasmobranchii Squatiniformes Squatinidae Squatina japonica",
+"group": false
+},
+{
+"sci": "Carcharhinus plumbeus",
+"en": "sandbar shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Carcharhinidae Carcharhinus plumbeus",
+"group": false
+},
+{
+"sci": "Carcharhinus brevipinna",
+"en": "spinner shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Carcharhinidae Carcharhinus brevipinna",
+"group": false
+},
+{
+"sci": "Parapristipoma trilineatum",
+"en": "chicken grunt",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Haemulidae Parapristipoma trilineatum",
+"group": false
+},
+{
+"sci": "Castor canadensis",
+"en": "American beaver",
+"taxon": "Animalia Chordata Mammalia Rodentia Castoridae Castor canadensis",
+"group": false
+},
+{
+"sci": "Carettochelys insculpta",
+"en": "pig-nosed turtle",
+"taxon": "Animalia Chordata Reptilia Testudines Carettochelyidae Carettochelys insculpta",
+"group": false
+},
+{
+"sci": "Geochelone elegans",
+"en": "Indian star tortoise",
+"taxon": "Animalia Chordata Reptilia Testudines Testudinidae Geochelone elegans",
+"group": false
+},
+{
+"sci": "Dendrobates leucomelas",
+"en": "yellow-banded poison dart frog",
+"taxon": "Animalia Chordata Amphibia Anura Dendrobatidae Dendrobates leucomelas",
+"group": false
+},
+{
+"sci": "Dendrobates auratus",
+"en": "green and black poison dart frog",
+"taxon": "Animalia Chordata Amphibia Anura Dendrobatidae Dendrobates auratus",
+"group": false
+},
+{
+"sci": "Spheniscus magellanicus",
+"en": "Magellanic penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Spheniscus magellanicus",
+"group": false
+},
+{
+"sci": "Eptatretus burgeri",
+"en": "inshore hagfish",
+"taxon": "Animalia Chordata Myxini Myxiniformes Myxinidae Eptatretus burgeri",
+"group": false
+},
+{
+"sci": "Cirrhigaleus barbifer",
+"en": "mandarin dogfish",
+"taxon": "Animalia Chordata Elasmobranchii Squaliformes Squalidae Cirrhigaleus barbifer",
+"group": false
+},
+{
+"sci": "Catostylus mosaicus",
+"en": "blue blubber jellyfish",
+"taxon": "Animalia Cnidaria Scyphozoa Rhizostomeae Catostylidae Catostylus mosaicus",
+"group": false
+},
+{
+"sci": "Porpita porpita",
+"en": "blue button",
+"taxon": "Animalia Cnidaria Hydrozoa Anthoathecata Porpitidae Porpita porpita",
+"group": false
+},
+{
+"sci": "Nuchequula nuchalis",
+"en": "spotnape ponyfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Leiognathidae Nuchequula nuchalis",
+"group": false
+},
+{
+"sci": "Sebastes oblongus",
+"en": "oblong rockfish",
+"taxon": "Animalia Chordata Actinopterygii Scorpaeniformes Sebastidae Sebastes oblongus",
+"group": false
+},
+{
+"sci": "Ptereleotris hanae",
+"en": "blue hana goby",
+"taxon": "Animalia Chordata Actinopterygii Gobiiformes Gobiidae Ptereleotris hanae",
+"group": false
+},
+{
+"sci": "Euplectella aspergillum",
+"en": "Venus' flower basket",
+"taxon": "Animalia Porifera Hexactinellida Lyssacinosida Euplectellidae Euplectella aspergillum",
+"group": false
+},
+{
+"sci": "Chaetodon melannotus",
+"en": "blackback butterflyfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Chaetodontidae Chaetodon melannotus",
+"group": false
+},
+{
+"sci": "Chaetodon ephippium",
+"en": "saddle butterflyfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Chaetodontidae Chaetodon ephippium",
+"group": false
+},
+{
+"sci": "Chaetodon lunula",
+"en": "raccoon butterflyfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Chaetodontidae Chaetodon lunula",
+"group": false
+},
+{
+"sci": "Pomacanthus imperator",
+"en": "emperor angelfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacanthidae Pomacanthus imperator",
+"group": false
+},
+{
+"sci": "Pseudanthias squamipinnis",
+"en": "sea goldie",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Serranidae Pseudanthias squamipinnis",
+"group": false
+},
+{
+"sci": "Epinephelus coioides",
+"en": "orange-spotted grouper",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Serranidae Epinephelus coioides",
+"group": false
+},
+{
+"sci": "Labroides dimidiatus",
+"en": "bluestreak cleaner wrasse",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Labridae Labroides dimidiatus",
+"group": false
+},
+{
+"sci": "Aluterus scriptus",
+"en": "scrawled filefish",
+"taxon": "Animalia Chordata Actinopterygii Tetraodontiformes Monacanthidae Aluterus scriptus",
+"group": false
+},
+{
+"sci": "Parapercis polyophtalma",
+"en": "spotted sandperch",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pinguipedidae Parapercis polyophtalma",
+"group": false
+},
+{
+"sci": "Gymnomuraena zebra",
+"en": "zebra moray",
+"taxon": "Animalia Chordata Actinopterygii Anguilliformes Muraenidae Gymnomuraena zebra",
+"group": false
+},
+{
+"sci": "Echeneis naucrates",
+"en": "live sharksucker",
+"taxon": "Animalia Chordata Actinopterygii Carangiformes Echeneidae Echeneis naucrates",
+"group": false
+},
+{
+"sci": "Antennarius commerson",
+"en": "giant frogfish",
+"taxon": "Animalia Chordata Actinopterygii Lophiiformes Antennariidae Antennarius commerson",
+"group": false
+},
+{
+"sci": "Ostracion rhinorhynchos",
+"en": "horn-nosed boxfish",
+"taxon": "Animalia Chordata Actinopterygii Tetraodontiformes Ostraciidae Ostracion rhinorhynchos",
+"group": false
+},
+{
+"sci": "Uraspis helvola",
+"en": "whitemouth jack",
+"taxon": "Animalia Chordata Actinopterygii Carangiformes Carangidae Uraspis helvola",
+"group": false
+},
+{
+"sci": "Alectis ciliaris",
+"en": "African pompano",
+"taxon": "Animalia Chordata Actinopterygii Carangiformes Carangidae Alectis ciliaris",
+"group": false
+},
+{
+"sci": "Peristedion orientale",
+"en": "oriental crested gurnard",
+"taxon": "Animalia Chordata Actinopterygii Scorpaeniformes Peristediidae Peristedion orientale",
+"group": false
+},
+{
+"sci": "Metacrinus rotundus",
+"en": "Japanese sea lily",
+"taxon": "Animalia Echinodermata Crinoidea Isocrinida Isselicrinidae Metacrinus rotundus",
+"group": false
+},
+{
+"sci": "Stegostoma tigrinum",
+"en": "zebra shark",
+"taxon": "Animalia Chordata Elasmobranchii Orectolobiformes Stegostomatidae Stegostoma tigrinum",
+"group": false
+},
+{
+"sci": "Cephaloscyllium umbratile",
+"en": "blotchy swell shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Scyliorhinidae Cephaloscyllium umbratile",
+"group": false
+},
+{
+"sci": "Negaprion acutidens",
+"en": "sicklefin lemon shark",
+"taxon": "Animalia Chordata Elasmobranchii Carcharhiniformes Carcharhinidae Negaprion acutidens",
+"group": false
+},
+{
+"sci": "Chrysiptera parasema",
+"en": "goldtail demoiselle",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacentridae Chrysiptera parasema",
+"group": false
+},
+{
+"sci": "Dascyllus melanurus",
+"en": "four-stripe damselfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacentridae Dascyllus melanurus",
+"group": false
+},
+{
+"sci": "Dascyllus aruanus",
+"en": "whitetail dascyllus",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacentridae Dascyllus aruanus",
+"group": false
+},
+{
+"sci": "Aspasma minima",
+"en": "clingfish",
+"taxon": "Animalia Chordata Actinopterygii Gobiesociformes Gobiesocidae Aspasma minima",
+"group": false
+},
+{
+"sci": "Phoenicopterus chilensis",
+"en": "Chilean flamingo",
+"taxon": "Animalia Chordata Aves Phoenicopteriformes Phoenicopteridae Phoenicopterus chilensis",
+"group": false
+},
+{
+"sci": "Phoenicopterus ruber",
+"en": "American flamingo",
+"taxon": "Animalia Chordata Aves Phoenicopteriformes Phoenicopteridae Phoenicopterus ruber",
+"group": false
+},
+{
+"sci": "Chrysaora pacifica",
+"en": "Japanese sea nettle",
+"taxon": "Animalia Cnidaria Scyphozoa Semaeostomeae Pelagiidae Chrysaora pacifica",
+"group": false
+},
+{
+"sci": "Sanderia malayensis",
+"en": "Amakusa jellyfish",
+"taxon": "Animalia Cnidaria Scyphozoa Semaeostomeae Pelagiidae Sanderia malayensis",
+"group": false
+},
+{
+"sci": "Cyanea capillata",
+"en": "lion's mane jellyfish",
+"taxon": "Animalia Cnidaria Scyphozoa Semaeostomeae Cyaneidae Cyanea capillata",
+"group": false
+},
+{
+"sci": "Spirocodon saltatrix",
+"en": "hair jelly",
+"taxon": "Animalia Cnidaria Hydrozoa Anthoathecata Corynidae Spirocodon saltatrix",
+"group": false
+},
+{
+"sci": "Gonionemus vertens",
+"en": "clinging jellyfish",
+"taxon": "Animalia Cnidaria Hydrozoa Limnomedusae Olindiidae Gonionemus vertens",
+"group": false
+},
+{
+"sci": "Ocyropsis fusca",
+"en": "winged comb jelly",
+"taxon": "Animalia Ctenophora Tentaculata Lobata Ocyropsidae Ocyropsis fusca",
+"group": false
+},
+{
+"sci": "Mertensia ovum",
+"en": "Arctic comb jelly",
+"taxon": "Animalia Ctenophora Tentaculata Cydippida Mertensiidae Mertensia ovum",
+"group": false
+},
+{
+"sci": "Cotylorhiza tuberculata",
+"en": "fried egg jellyfish",
+"taxon": "Animalia Cnidaria Scyphozoa Rhizostomeae Cepheidae Cotylorhiza tuberculata",
+"group": false
+},
+{
+"sci": "Olindias formosus",
+"en": "flower hat jelly",
+"taxon": "Animalia Cnidaria Hydrozoa Limnomedusae Olindiidae Olindias formosus",
+"group": false
+},
+{
+"sci": "Mastigias papua",
+"en": "spotted jelly",
+"taxon": "Animalia Cnidaria Scyphozoa Rhizostomeae Mastigiidae Mastigias papua",
+"group": false
+},
+{
+"sci": "Beroe abyssicola",
+"en": "abyssal comb jelly",
+"taxon": "Animalia Ctenophora Nuda Beroida Beroidae Beroe abyssicola",
+"group": false
+},
+{
+"sci": "Lybia tessellata",
+"en": "boxer crab",
+"taxon": "Animalia Arthropoda Malacostraca Decapoda Xanthidae Lybia tessellata",
+"group": false
+},
+{
+"sci": "Hymenocera picta",
+"en": "harlequin shrimp",
+"taxon": "Animalia Arthropoda Malacostraca Decapoda Hymenoceridae Hymenocera picta",
+"group": false
+},
+{
+"sci": "Cyprinus carpio",
+"en": "common carp",
+"taxon": "Animalia Chordata Actinopterygii Cypriniformes Cyprinidae Cyprinus carpio",
+"group": false
+},
+{
+"sci": "Carassius auratus",
+"en": "goldfish",
+"taxon": "Animalia Chordata Actinopterygii Cypriniformes Cyprinidae Carassius auratus",
+"group": false
+},
+{
+"sci": "Clione elegantissima",
+"en": "sea angel",
+"taxon": "Animalia Mollusca Gastropoda Pteropoda Clionidae Clione elegantissima",
+"group": false
+},
+{
+"sci": "Eumicrotremus pacificus",
+"en": "balloon lumpsucker",
+"taxon": "Animalia Chordata Actinopterygii Scorpaeniformes Cyclopteridae Eumicrotremus pacificus",
+"group": false
+},
+{
+"sci": "Anarhichas orientalis",
+"en": "Bering wolffish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Anarhichadidae Anarhichas orientalis",
+"group": false
+},
+{
+"sci": "Phoca largha",
+"en": "spotted seal",
+"taxon": "Animalia Chordata Mammalia Carnivora Phocidae Phoca largha",
+"group": false
+},
+{
+"sci": "Eudyptes chrysocome",
+"en": "southern rockhopper penguin",
+"taxon": "Animalia Chordata Aves Sphenisciformes Spheniscidae Eudyptes chrysocome",
+"group": false
+},
+{
+"sci": "Coris aygula",
+"en": "clown coris",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Labridae Coris aygula",
+"group": false
+},
+{
+"sci": "Paracanthurus hepatus",
+"en": "blue tang",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Acanthuridae Paracanthurus hepatus",
+"group": false
+},
+{
+"sci": "Chromis viridis",
+"en": "blue green chromis",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Pomacentridae Chromis viridis",
+"group": false
+},
+{
+"sci": "Labracoglossa argenteiventris",
+"en": "yellowstriped butterfish",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Kyphosidae Labracoglossa argenteiventris",
+"group": false
+},
+{
+"sci": "Prionurus scalprum",
+"en": "scalpel sawtail",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Acanthuridae Prionurus scalprum",
+"group": false
+},
+{
+"sci": "Trachurus japonicus",
+"en": "Japanese horse mackerel",
+"taxon": "Animalia Chordata Actinopterygii Carangiformes Carangidae Trachurus japonicus",
+"group": false
+},
+{
+"sci": "Scomber japonicus",
+"en": "chub mackerel",
+"taxon": "Animalia Chordata Actinopterygii Scombriformes Scombridae Scomber japonicus",
+"group": false
+},
+{
+"sci": "Oplegnathus fasciatus",
+"en": "barred knifejaw",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Oplegnathidae Oplegnathus fasciatus",
+"group": false
+},
+{
+"sci": "Plotosus japonicus",
+"en": "Japanese eeltail catfish",
+"taxon": "Animalia Chordata Actinopterygii Siluriformes Plotosidae Plotosus japonicus",
+"group": false
+},
+{
+"sci": "Rudarius ercodes",
+"en": "whitespotted pygmy filefish",
+"taxon": "Animalia Chordata Actinopterygii Tetraodontiformes Monacanthidae Rudarius ercodes",
+"group": false
+},
+{
+"sci": "Clypeaster japonicus",
+"en": "Japanese sea biscuit",
+"taxon": "Animalia Echinodermata Echinoidea Clypeasteroida Clypeasteridae Clypeaster japonicus",
+"group": false
+},
+{
+"sci": "Eriocheir japonica",
+"en": "Japanese mitten crab",
+"taxon": "Animalia Arthropoda Malacostraca Decapoda Varunidae Eriocheir japonica",
+"group": false
+},
+{
+"sci": "Solen strictus",
+"en": "Gould's jackknife clam",
+"taxon": "Animalia Mollusca Bivalvia Adapedonta Solenidae Solen strictus",
+"group": false
+},
+{
+"sci": "Pseudanthias elongatus",
+"en": "slender anthias",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Serranidae Pseudanthias elongatus",
+"group": false
+},
+{
+"sci": "Macroramphosus scolopax",
+"en": "longspine snipefish",
+"taxon": "Animalia Chordata Actinopterygii Syngnathiformes Centriscidae Macroramphosus scolopax",
+"group": false
+},
+{
+"sci": "Pandalus nipponensis",
+"en": "botan shrimp",
+"taxon": "Animalia Arthropoda Malacostraca Decapoda Pandalidae Pandalus nipponensis",
+"group": false
+},
+{
+"sci": "Laetmogone maculata",
+"en": "deep-sea cucumber",
+"taxon": "Animalia Echinodermata Holothuroidea Elasipodida Laetmogonidae Laetmogone maculata",
+"group": false
+},
+{
+"sci": "Chimaera phantasma",
+"en": "silver chimaera",
+"taxon": "Animalia Chordata Holocephali Chimaeriformes Chimaeridae Chimaera phantasma",
+"group": false
+},
+{
+"sci": "Heptranchias perlo",
+"en": "sharpnose sevengill shark",
+"taxon": "Animalia Chordata Elasmobranchii Hexanchiformes Hexanchidae Heptranchias perlo",
+"group": false
+},
+{
+"sci": "Orectolobus japonicus",
+"en": "Japanese wobbegong",
+"taxon": "Animalia Chordata Elasmobranchii Orectolobiformes Orectolobidae Orectolobus japonicus",
+"group": false
+},
+{
+"sci": "Scleropages formosus",
+"en": "Asian arowana",
+"taxon": "Animalia Chordata Actinopterygii Osteoglossiformes Osteoglossidae Scleropages formosus",
+"group": false
+},
+{
+"sci": "Arapaima gigas",
+"en": "arapaima",
+"taxon": "Animalia Chordata Actinopterygii Osteoglossiformes Arapaimidae Arapaima gigas",
+"group": false
+},
+{
+"sci": "Lateolabrax japonicus",
+"en": "Japanese seabass",
+"taxon": "Animalia Chordata Actinopterygii Perciformes Lateolabracidae Lateolabrax japonicus",
+"group": false
+},
+{
+"sci": "Oncorhynchus kisutch",
+"en": "coho salmon",
+"taxon": "Animalia Chordata Actinopterygii Salmoniformes Salmonidae Oncorhynchus kisutch",
+"group": false
+},
+{
+"sci": "Oncorhynchus mykiss",
+"en": "rainbow trout",
+"taxon": "Animalia Chordata Actinopterygii Salmoniformes Salmonidae Oncorhynchus mykiss",
+"group": false
+},
+{
+"sci": "Mola mola",
+"en": "ocean sunfish",
+"taxon": "Animalia Chordata Actinopterygii Tetraodontiformes Molidae Mola mola",
+"group": false
+},
+{
+"sci": "Asteroidea",
+"en": "starfish",
+"taxon": "Animalia Echinodermata Asteroidea",
+"group": true
+},
+{
+"sci": "Echinoidea",
+"en": "sea urchin",
+"taxon": "Animalia Echinodermata Echinoidea",
+"group": true
+},
+{
+"sci": "Holothuroidea",
+"en": "sea cucumber",
+"taxon": "Animalia Echinodermata Holothuroidea",
+"group": true
+},
+{
+"sci": "Nudibranchia",
+"en": "nudibranch",
+"taxon": "Animalia Mollusca Gastropoda Nudibranchia",
+"group": true
+},
+{
+"sci": "Octopodidae",
+"en": "octopus",
+"taxon": "Animalia Mollusca Cephalopoda Octopoda Octopodidae",
+"group": true
+},
+{
+"sci": "Decapodiformes",
+"en": "squid",
+"taxon": "Animalia Mollusca Cephalopoda",
+"group": true
+},
+{
+"sci": "Scleractinia",
+"en": "stony coral",
+"taxon": "Animalia Cnidaria Anthozoa Scleractinia",
+"group": true
+},
+{
+"sci": "Pelecanus",
+"en": "pelican",
+"taxon": "Animalia Chordata Aves Pelecaniformes Pelecanidae Pelecanus",
+"group": true
+}
+]

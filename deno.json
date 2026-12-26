@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "start": "deno run --allow-net --allow-read=static --allow-env=PORT main.ts",
+    "test": "deno test --allow-net --allow-read",
+    "build": "deno run --allow-read=. --allow-write=dist tools/build.ts"
+  },
+  "compilerOptions": { "lib": ["deno.window", "dom"] }
+}

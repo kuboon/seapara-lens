@@ -1,0 +1,16 @@
+name: pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 再利用 workflow は呼び出し側の権限で動くので、ここで渡す
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  pull-requests: write
+
+jobs:
+  pages:
+    uses: kuboon/workflows/.github/workflows/github-page-with-preview.yaml@main
