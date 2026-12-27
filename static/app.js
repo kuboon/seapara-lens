@@ -117,16 +117,7 @@ $("save").onclick = async () => {
 /** 圏外で開くための画面の部品を保存する。Service Worker を使えない環境では何もしない。 */
 async function saveShell(onProgress) {
   if (!await shell) return;
-  const { cache, files } = self.SEAPARA, c = await caches.open(cache);
-  let n = 0;
-  for (const f of files) {
-    if (!await c.match(f)) {
-      const res = await fetch(f, { cache: "no-cache" });
-      if (!res.ok) throw new Error(`画面の部品を保存できませんでした（${f} ${res.status}）`);
-      await c.put(f, res);
-    }
-    onProgress(++n, files.length);
-  }
+  await self.SEAPARA.save(onProgress);
 }
 async function offlineReady() {
   if (!manifest || !await isSaved(manifest)) return "まだです。「保存して準備する」が済んでいません";
@@ -142,7 +133,7 @@ async function showOffline() {
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版4］`;
+  $("prepError").textContent = `${e.message || e}［版5］`;
 }
 
 // ---- カメラと写真 ----

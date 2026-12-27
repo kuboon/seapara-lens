@@ -2,12 +2,10 @@
 // はじめの保存は app.js が行う。ここでは、新しい版に変わるときだけまとめて取り直す。
 // モデル本体は model.js が別に保存するので触らない。
 importScripts("./shell.js");
-const { cache: SHELL, files: FILES } = self.SEAPARA;
+const SHELL = self.SEAPARA.cache;
 self.addEventListener("install", (e) => {
   if (!self.registration.active) { self.skipWaiting(); return; }
-  e.waitUntil(caches.open(SHELL)
-    .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))))
-    .then(() => self.skipWaiting()));
+  e.waitUntil(self.SEAPARA.save().then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
@@ -25,7 +23,7 @@ function isolate(res) {
 }
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/model/")) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/model/") || url.searchParams.has("save")) return;
   e.respondWith((async () => {
     const c = await caches.open(SHELL);
     const hit = await c.match(e.request, { ignoreSearch: true }) ||
