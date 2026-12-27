@@ -1,4 +1,4 @@
-// static/ と licenses/ を dist/ に写す。中身が変わったら Service Worker の版も変わるようにする。
+// static/ と licenses/ を dist/ に写す。中身が変わったら 保存先の名前も変わるようにする。
 const root = new URL("../", import.meta.url);
 const dist = new URL("dist/", root);
 const files: { path: string; bytes: Uint8Array<ArrayBuffer> }[] = [];
@@ -22,10 +22,10 @@ await Deno.remove(dist, { recursive: true }).catch(() => {});
 for (const f of files) {
   const to = new URL(f.path, dist);
   await Deno.mkdir(new URL(".", to), { recursive: true });
-  if (f.path === "sw.js") {
+  if (f.path === "shell.js") {
     const s = new TextDecoder().decode(f.bytes);
-    if (!s.includes('"dev"')) throw new Error("sw.js に版の置き場がありません");
-    await Deno.writeTextFile(to, s.replace('"dev"', JSON.stringify(version)));
+    if (!s.includes('shell-dev"')) throw new Error("shell.js に版の置き場がありません");
+    await Deno.writeTextFile(to, s.replace('shell-dev"', `shell-${version}"`));
   } else await Deno.writeFile(to, f.bytes);
 }
 console.log(`dist: ${files.length} files, version ${version}`);

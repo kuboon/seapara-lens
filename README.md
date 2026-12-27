@@ -92,7 +92,8 @@ main に入ると、GitHub Actions が `dist/` を GitHub Pages に出します�
 - `classify.js`: 類似度、候補の割合、「当てはまらない」の判定、コマの平均。しきい値は `data/calibration.json` に置き、写真で決める。
 - `tools/patch_ort.py`: onnxruntime-web のメモリの予約を小さくする。版を上げたら実行し直す。
 - `tools/build_artifact.py`: claude.ai のページとして試す版を作る。オフラインでは開けない。
-- `sw.js`: 画面の部品を保存し、通信なしで開けるようにする。
+- `shell.js`: 通信なしで開くための部品の一覧と、保存先の名前。名前は `tools/build.ts` が中身から決める。
+- `sw.js`: 保存した部品を返し、通信なしで開けるようにする。はじめの保存は `app.js` が行う。
 
 ## ライセンス
 

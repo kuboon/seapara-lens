@@ -1,13 +1,10 @@
-// 画面の部品をまとめて保存し、館内で通信がなくても開けるようにする。
-// モデル本体は app.js が別に保存するので、ここでは触らない。
-const VERSION = "dev"; // tools/build.ts が中身から決めた値に差し替える
-const SHELL = `seapara-shell-${VERSION}`;
-const FILES = [
-  "./", "./style.css", "./app.js", "./classify.js", "./model.js", "./preprocess.js", "./worker.js",
-  "./species.json", "./embeddings.json", "./app.webmanifest", "./icon-180.png", "./icon-512.png",
-  "./vendor/ort.js", "./vendor/ort-wasm-512.js", "./vendor/ort-wasm.wasm",
-];
+// 保存しておいた画面の部品を返し、館内で通信がなくても開けるようにする。
+// はじめの保存は app.js が行う。ここでは、新しい版に変わるときだけまとめて取り直す。
+// モデル本体は model.js が別に保存するので触らない。
+importScripts("./shell.js");
+const { cache: SHELL, files: FILES } = self.SEAPARA;
 self.addEventListener("install", (e) => {
+  if (!self.registration.active) { self.skipWaiting(); return; }
   e.waitUntil(caches.open(SHELL)
     .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" }))))
     .then(() => self.skipWaiting()));

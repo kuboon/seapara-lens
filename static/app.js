@@ -56,7 +56,10 @@ async function boot() {
   drawBook("");
   manifest = await getManifest(base);
   $("size").textContent = `約${Math.round(manifest.bytes / 1e6)}MB`;
-  if (await isSaved(manifest)) await start();
+  if (await isSaved(manifest)) {
+    await start();
+    saveShell(() => {}).catch((e) => console.warn("shell", e));
+  }
 }
 
 async function start() {
@@ -107,25 +110,39 @@ $("save").onclick = async () => {
       $("bar").style.width = `${(100 * n) / all}%`;
       $("progressText").textContent = `${Math.round(n / 1e6)} / ${Math.round(all / 1e6)} MB`;
     });
-    $("progressText").textContent = "画面の部品を保存しています";
-    await shellSaved();
+    await saveShell((n, all) => { $("progressText").textContent = `画面の部品を保存しています ${n} / ${all}`; });
     await start();
   } catch (e) { fail(e); }
 };
-/** 圏外で開くための部品がそろうのを待つ。保存できない環境では待たずに進む。 */
-async function shellSaved() {
+/** 圏外で開くための画面の部品を保存する。Service Worker を使えない環境では何もしない。 */
+async function saveShell(onProgress) {
   if (!await shell) return;
-  await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(r, 60000))]);
+  const { cache, files } = self.SEAPARA, c = await caches.open(cache);
+  let n = 0;
+  for (const f of files) {
+    if (!await c.match(f)) {
+      const res = await fetch(f, { cache: "no-cache" });
+      if (!res.ok) throw new Error(`画面の部品を保存できませんでした（${f} ${res.status}）`);
+      await c.put(f, res);
+    }
+    onProgress(++n, files.length);
+  }
+}
+async function offlineReady() {
+  if (!manifest || !await isSaved(manifest)) return "まだです。「保存して準備する」が済んでいません";
+  if (!(await navigator.serviceWorker?.getRegistration())?.active) return "まだです。このブラウザでは使えないかもしれません";
+  const c = await caches.open(self.SEAPARA.cache);
+  for (const f of self.SEAPARA.files) if (!await c.match(f)) return "まだです。通信できる場所で開き直してください";
+  return "できています";
 }
 async function showOffline() {
-  const reg = await navigator.serviceWorker?.getRegistration();
-  const ok = !!reg?.active && !!manifest && await isSaved(manifest);
-  $("offline").textContent = ok ? "通信なしで使う準備: できています" : "通信なしで使う準備: まだです。通信できる場所で開いてください";
+  $("offline").textContent = "";
+  $("offline").textContent = `通信なしで使う準備: ${await offlineReady().catch((e) => e.message || String(e))}`;
 }
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版3］`;
+  $("prepError").textContent = `${e.message || e}［版4］`;
 }
 
 // ---- カメラと写真 ----
