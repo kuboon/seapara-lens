@@ -58,7 +58,8 @@ async function boot() {
   $("size").textContent = `約${Math.round(manifest.bytes / 1e6)}MB`;
   if (await isSaved(manifest)) {
     await start();
-    saveShell(() => {}).catch((e) => console.warn("shell", e));
+    await saveShell(() => {}).catch((e) => console.warn("shell", e));
+    await showOffline();
   }
 }
 
@@ -112,6 +113,7 @@ $("save").onclick = async () => {
     });
     await saveShell((n, all) => { $("progressText").textContent = `画面の部品を保存しています ${n} / ${all}`; });
     await start();
+    await showOffline();
   } catch (e) { fail(e); }
 };
 /** 圏外で開くための画面の部品を保存する。Service Worker を使えない環境では何もしない。 */
@@ -122,18 +124,18 @@ async function saveShell(onProgress) {
 async function offlineReady() {
   if (!manifest || !await isSaved(manifest)) return "まだです。「保存して準備する」が済んでいません";
   if (!(await navigator.serviceWorker?.getRegistration())?.active) return "まだです。このブラウザでは使えないかもしれません";
-  const c = await caches.open(self.SEAPARA.cache);
-  for (const f of self.SEAPARA.files) if (!await c.match(f)) return "まだです。通信できる場所で開き直してください";
+  // 開いている間に新しい版へ入れ替わると保存先の名前も変わるので、どの版の保存分でもよい
+  for (const f of self.SEAPARA.files) if (!await caches.match(f)) return "まだです。通信できる場所で開き直してください";
   return "できています";
 }
 async function showOffline() {
-  $("offline").textContent = "";
-  $("offline").textContent = `通信なしで使う準備: ${await offlineReady().catch((e) => e.message || String(e))}`;
+  const text = `通信なしで使う準備: ${await offlineReady().catch((e) => e.message || String(e))}`;
+  $("offline").textContent = $("offlineBar").textContent = text;
 }
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版5］`;
+  $("prepError").textContent = `${e.message || e}［版6］`;
 }
 
 // ---- カメラと写真 ----
