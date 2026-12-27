@@ -1,7 +1,8 @@
 // 保存しておいた画面の部品を返し、館内で通信がなくても開けるようにする。
 // はじめの保存は app.js が行う。ここでは、新しい版に変わるときだけまとめて取り直す。
 // モデル本体は model.js が別に保存するので触らない。
-importScripts("./shell.js");
+// 版を付けておくと、sw.js の中身も毎回変わり、古い shell.js を読むこともない
+importScripts("./shell.js?save=dev");
 const SHELL = self.SEAPARA.cache;
 self.addEventListener("install", (e) => {
   if (!self.registration.active) { self.skipWaiting(); return; }

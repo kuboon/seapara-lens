@@ -22,10 +22,11 @@ await Deno.remove(dist, { recursive: true }).catch(() => {});
 for (const f of files) {
   const to = new URL(f.path, dist);
   await Deno.mkdir(new URL(".", to), { recursive: true });
-  if (f.path === "shell.js") {
+  const mark = f.path === "shell.js" ? 'shell-dev"' : f.path === "sw.js" ? 'save=dev"' : "";
+  if (mark) {
     const s = new TextDecoder().decode(f.bytes);
-    if (!s.includes('shell-dev"')) throw new Error("shell.js に版の置き場がありません");
-    await Deno.writeTextFile(to, s.replace('shell-dev"', `shell-${version}"`));
+    if (s.split(mark).length !== 2) throw new Error(`${f.path} に版の置き場がありません`);
+    await Deno.writeTextFile(to, s.replace(mark, mark.replace("dev", version)));
   } else await Deno.writeFile(to, f.bytes);
 }
 console.log(`dist: ${files.length} files, version ${version}`);

@@ -43,7 +43,7 @@ function ask(type, data = {}, transfer = []) {
 // ---- 準備画面 ----
 async function boot() {
   if ("serviceWorker" in navigator) {
-    shell = navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("sw", e));
+    shell = navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch((e) => console.warn("sw", e));
   }
   const [s, e] = await Promise.all(["species.json", "embeddings.json"].map(async (f) => {
     const r = await fetch(new URL(f, base));
@@ -135,7 +135,7 @@ async function showOffline() {
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版6］`;
+  $("prepError").textContent = `${e.message || e}［版7］`;
 }
 
 // ---- カメラと写真 ----
