@@ -71,5 +71,9 @@ h3{font-size:16px;margin:20px 0 8px}
 #candidates button,#nameHits button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;font-weight:700}
 #candidates small,#nameHits small{color:var(--dim);font-size:13px;font-weight:400;text-align:right}
 #nameInput{width:100%;min-height:48px;margin:16px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--sea);padding:0 14px}
+#sure{height:fit-content;width:min(100% - 32px,400px);margin:auto;padding:20px;border:1px solid var(--line);border-radius:16px}
+#sure::backdrop{background:#000a}
+#sure h2{font-size:18px}
+#sure div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #discard{margin-top:12px;color:#ffb4a1}
 @media (orientation:landscape) and (max-height:560px){#result{height:120px}}
