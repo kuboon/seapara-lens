@@ -1,6 +1,6 @@
 import { decodeEmbeddings, rank, Smoother, verdict } from "./classify.js";
 import { getManifest, isSaved, saveModel } from "./model.js";
-import { addRecord, allRecords, deleteRecord, fileName, groupRecords, putRecord, readPhoto, toName } from "./records.js";
+import { addRecord, allRecords, deleteRecord, fileName, groupRecords, plain, putRecord, readPhoto, toName } from "./records.js";
 
 const $ = (id) => document.getElementById(id);
 const base = new URL("./", document.baseURI);
@@ -434,10 +434,10 @@ function askName(rec, note) {
   $("candidates").replaceChildren(...rec.candidates.filter((c) => bySci.has(c.sci))
     .map((c) => button(nameOf(c.sci), percent(c.p), { sci: c.sci, name: nameOf(c.sci) })));
   const search = () => {
-    const text = $("nameInput").value.trim(), q = text.toLowerCase();
-    const hits = !q ? [] : species.filter((s) => [s.ja, s.sci, s.en].some((t) => t.toLowerCase().includes(q))).slice(0, 8);
+    const text = $("nameInput").value.trim(), q = plain(text);
+    const hits = !q ? [] : species.filter((s) => [s.ja, s.sci, s.en].some((t) => plain(t).includes(q))).slice(0, 8);
     const list = hits.map((s) => button(s.ja, s.area, { sci: s.sci, name: s.ja }));
-    if (text && !hits.some((s) => s.ja === text)) list.push(button(`「${text}」として記録する`, "一覧にない名前", toName(text, species)));
+    if (text && !toName(text, species).sci) list.push(button(`「${text}」として記録する`, "一覧にない名前", toName(text, species)));
     $("nameHits").replaceChildren(...list);
   };
   $("nameInput").value = "";
@@ -531,7 +531,7 @@ $("records").addEventListener("close", () => release(thumbs));
 
 // ---- 一覧 ----
 function drawBook(q) {
-  const hit = species.filter((s) => !q || [s.ja, s.sci, s.en, s.note].some((t) => t.toLowerCase().includes(q)));
+  const hit = species.filter((s) => !q || [s.ja, s.sci, s.en, s.note].some((t) => plain(t).includes(q)));
   const found = new Set(records.map((r) => r.sci));
   const n = species.filter((s) => found.has(s.sci)).length;
   $("bookNote").textContent = `${species.length}件${n ? `のうち${n}件を見つけました` : ""}。シーパラが全種の一覧を出していないので、載っていない生き物もいます。`;
@@ -551,8 +551,8 @@ function drawBook(q) {
     return li;
   }));
 }
-$("search").oninput = (e) => drawBook(e.target.value.trim().toLowerCase());
-$("list").onclick = $("listFromPrep").onclick = () => { showOffline(); drawBook($("search").value.trim().toLowerCase()); $("book").showModal(); };
+$("search").oninput = (e) => drawBook(plain(e.target.value));
+$("list").onclick = $("listFromPrep").onclick = () => { showOffline(); drawBook(plain($("search").value)); $("book").showModal(); };
 $("closeBook").onclick = () => $("book").close();
 
 boot().catch(fail);

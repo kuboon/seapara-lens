@@ -19,6 +19,7 @@ Deno.test("一覧から外れた生き物の記録も、控えておいた名前
 Deno.test("手入力でも、一覧にある名前ならその生き物として記録する", () => {
   const list = [{ ja: "マイワシ", sci: "s1" }];
   assertEquals(toName(" マイワシ ", list), { sci: "s1", name: "マイワシ" });
+  assertEquals(toName("まいわし", list), { sci: "s1", name: "マイワシ" });
   assertEquals(toName("ナゾの魚", list), { sci: null, name: "ナゾの魚" });
   assertEquals(toName("  ", list), { sci: null, name: null });
 });

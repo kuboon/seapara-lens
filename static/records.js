@@ -57,6 +57,9 @@ export function groupRecords(records, nameOf) {
   return { unnamed, found: [...found.values()] };
 }
 
+/** 「まんぼう」でも「マンボウ」が見つかるように、ひらがなをカタカナに、英字を小文字にそろえる。 @param {string} s */
+export const plain = (s) => s.normalize("NFKC").trim().toLowerCase().replace(/[ぁ-ゖ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
+
 /**
  * 選ばれた名前を記録に書ける形にする。手入力でも、一覧にある名前ならその生き物として扱う。
  * @param {string} text
@@ -64,7 +67,7 @@ export function groupRecords(records, nameOf) {
  */
 export function toName(text, species) {
   const name = text.trim();
-  const hit = species.find((s) => s.ja === name);
+  const hit = name && species.find((s) => plain(s.ja) === plain(name));
   return hit ? { sci: hit.sci, name: hit.ja } : { sci: null, name: name || null };
 }
 
