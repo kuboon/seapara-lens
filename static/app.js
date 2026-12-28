@@ -137,7 +137,7 @@ async function showOffline() {
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版8］`;
+  $("prepError").textContent = `${e.message || e}［版9］`;
 }
 
 // ---- カメラと写真 ----
@@ -172,6 +172,20 @@ async function openCamera() {
       : "カメラを使えません。「写真」から撮るか選べます";
   }
   layout();
+}
+/** 止めた覚えがないのに映像が止まっていたら動かす。それでも動かなければカメラを開き直す。 */
+let waking = 0;
+async function wakeCamera() {
+  const from = src, turn = ++waking; // 続けて呼ばれたら、最後の1回だけが見届ける
+  const idle = () => turn !== waking || src !== from || !from?.live || held || document.hidden;
+  if (idle()) return;
+  const v = from.el, t = v.currentTime, pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  await Promise.race([v.play().catch(() => {}), pause(1000)]);
+  await pause(1000);
+  const moving = stream?.getVideoTracks()[0]?.readyState === "live" && !v.paused && v.currentTime !== t;
+  if (moving || idle()) return;
+  closeCamera();
+  await openCamera();
 }
 function closeCamera() {
   stream?.getTracks().forEach((t) => t.stop());
@@ -306,8 +320,11 @@ addEventListener("resize", layout);
 $("video").addEventListener("loadedmetadata", layout);
 $("video").addEventListener("resize", layout);
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && src?.live && !held) src.el.play().catch(() => openCamera());
+  if (!document.hidden) wakeCamera();
 });
+for (const d of document.querySelectorAll("dialog")) {
+  d.addEventListener("close", () => { if (!document.querySelector("dialog[open]")) wakeCamera(); });
+}
 
 // 写真を指で動かす
 let drag = null;
@@ -449,11 +466,22 @@ function askName(rec, note) {
   d.scrollTop = 0;
   return new Promise((ok) => d.addEventListener("close", () => { release(urls); ok(done); }, { once: true }));
 }
-async function remove(rec) {
-  if (!confirm("この写真と記録を消しますか？ 元に戻せません。")) return false;
-  try { await deleteRecord(rec.id); } catch (e) { alert(`消せませんでした（${e.message || e}）`); return false; }
-  await refreshRecords();
-  return true;
+/** confirm() を使うと iPhone でカメラの映像が止まることがあるので、ページの中で聞く。 */
+function remove(rec) {
+  const d = $("sure");
+  let done = false;
+  $("sureNote").textContent = "元に戻せません。";
+  $("sureNo").onclick = () => d.close();
+  $("sureYes").onclick = async () => {
+    try {
+      await deleteRecord(rec.id);
+      await refreshRecords();
+      done = true;
+      d.close();
+    } catch (e) { $("sureNote").textContent = `消せませんでした（${e.message || e}）`; }
+  };
+  d.showModal();
+  return new Promise((ok) => d.addEventListener("close", () => ok(done), { once: true }));
 }
 
 const thumbs = [];
