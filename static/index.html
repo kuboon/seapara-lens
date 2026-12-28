@@ -22,6 +22,7 @@
   <p id="prepError" class="error" role="alert"></p>
   <p class="small">iPhone では、共有メニューの「ホーム画面に追加」をしてから、そのアイコンで開いて保存してください。Safari のままだと、7日ほど開かないと消えることがあります。</p>
   <button id="listFromPrep" class="link">見分けられる生き物の一覧</button>
+  <button id="albumFromPrep" class="link" hidden>見つけた生き物の記録</button>
 </main>
 
 <main id="lens" class="screen" hidden>
@@ -30,6 +31,7 @@
     <canvas id="photo" hidden></canvas>
     <div id="reticle" aria-hidden="true"></div>
     <p id="hint"></p>
+    <p id="toast" role="status" hidden></p>
   </div>
   <section id="result" aria-live="polite">
     <p id="status">生き物を枠に入れてください</p>
@@ -38,10 +40,11 @@
   </section>
   <nav>
     <button id="pick">写真</button>
-    <button id="hold" class="primary">止める</button>
+    <button id="shutter" class="primary" disabled>撮影</button>
+    <button id="album">記録<span id="count"></span></button>
     <button id="list">一覧</button>
   </nav>
-  <label id="zoomRow">拡大 <input id="zoom" type="range" min="1" max="4" step="0.1" value="1"></label>
+  <div id="zoomRow"><label>拡大 <input id="zoom" type="range" min="1" max="4" step="0.1" value="1"></label><button id="hold">止める</button></div>
   <p id="offlineBar" class="small"></p>
   <input id="file" type="file" accept="image/*" hidden>
 </main>
@@ -53,6 +56,29 @@
   <input id="search" type="search" placeholder="名前で探す" aria-label="名前で探す">
   <ul id="species"></ul>
   <p class="small">個人の試作で、八景島シーパラダイスの公式アプリではありません。使っているモデルと部品の<a href="https://github.com/kuboon/seapara-lens/blob/main/licenses/THIRD_PARTY.md">ライセンス</a></p>
+</dialog>
+<dialog id="records">
+  <header><h2>見つけた生き物</h2><button id="closeRecords">閉じる</button></header>
+  <p id="recordsNote"></p>
+  <section id="unnamed" hidden><h3>名前がまだの写真</h3><div class="grid"></div></section>
+  <section id="found" hidden><h3>新しい順</h3><div class="grid"></div></section>
+  <p class="small">写真も記録も、この端末の中だけにあります。ホーム画面のアイコンやサイトのデータを消すと、記録も消えます。取っておきたい写真は、写真を開いて「書き出す」を押してください。</p>
+</dialog>
+
+<dialog id="detail">
+  <header><h2 id="detailName"></h2><button id="closeDetail">戻る</button></header>
+  <p id="detailInfo" class="small"></p>
+  <div id="shots"></div>
+</dialog>
+
+<dialog id="namer">
+  <header><h2>どの生き物ですか？</h2><button id="nameLater">あとで</button></header>
+  <p id="namerNote" class="small" role="status"></p>
+  <img id="namerPhoto" alt="残した写真">
+  <div id="candidates"></div>
+  <input id="nameInput" type="search" placeholder="ほかの名前を入れる" aria-label="ほかの名前を入れる" autocomplete="off" enterkeyhint="search">
+  <div id="nameHits"></div>
+  <button id="discard" class="link">この写真を消す</button>
 </dialog>
 <script src="./shell.js"></script>
 <script type="module" src="./app.js"></script>

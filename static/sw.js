@@ -22,13 +22,15 @@ function isolate(res) {
   h.set("cross-origin-embedder-policy", "require-corp");
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
+// 下の階層には PR のプレビューが置かれるので、保存した画面で代わりをしない
+const home = (url) => !url.pathname.slice(new URL("./", location).pathname.length).includes("/");
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/model/") || url.searchParams.has("save")) return;
   e.respondWith((async () => {
     const c = await caches.open(SHELL);
     const hit = await c.match(e.request, { ignoreSearch: true }) ||
-      (e.request.mode === "navigate" ? await c.match("./") : undefined);
+      (e.request.mode === "navigate" && home(url) ? await c.match("./") : undefined);
     return isolate(hit || await fetch(e.request));
   })());
 });
