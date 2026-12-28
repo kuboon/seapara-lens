@@ -1,5 +1,6 @@
 import { decodeEmbeddings, rank, Smoother, verdict } from "./classify.js";
 import { getManifest, isSaved, saveModel } from "./model.js";
+import { addRecord, allRecords, deleteRecord, fileName, groupRecords, putRecord, readPhoto, toName } from "./records.js";
 
 const $ = (id) => document.getElementById(id);
 const base = new URL("./", document.baseURI);
@@ -54,6 +55,7 @@ async function boot() {
   emb = decodeEmbeddings(e);
   for (const x of species) bySci.set(x.sci, x);
   drawBook("");
+  await refreshRecords();
   manifest = await getManifest(base);
   $("size").textContent = `約${Math.round(manifest.bytes / 1e6)}MB`;
   if (await isSaved(manifest)) {
@@ -135,12 +137,13 @@ async function showOffline() {
 function fail(e) {
   $("save").disabled = false;
   $("progress").hidden = true;
-  $("prepError").textContent = `${e.message || e}［版7］`;
+  $("prepError").textContent = `${e.message || e}［版8］`;
 }
 
 // ---- カメラと写真 ----
 // src: いま映しているもの。x, y は枠の中心が指す元画像の座標。
-let src = null, stream = null, held = false, zoom = 1;
+// last: 画面に出ている判定の結果。撮ったときの候補になる。
+let src = null, last = null, stream = null, held = false, zoom = 1;
 const smooth = new Smoother();
 const grab = document.createElement("canvas");
 const g = grab.getContext("2d", { willReadFrequently: true });
@@ -148,13 +151,13 @@ const g = grab.getContext("2d", { willReadFrequently: true });
 async function openCamera() {
   $("photo").hidden = true;
   $("video").hidden = false;
-  src = null;
+  src = last = null;
   smooth.clear();
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new DOMException("", "NotSupportedError");
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: "environment", width: { ideal: 1280 }, height: { ideal: 720 } },
+      video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } },
     });
     const v = $("video");
     v.srcObject = stream;
@@ -188,7 +191,8 @@ async function openPhoto(file) {
   $("video").hidden = true;
   c.hidden = false;
   $("zoom").value = zoom = 1;
-  src = { el: c, live: false, x: c.width / 2, y: c.height / 2 };
+  last = null;
+  src = { el: c, live: false, x: c.width / 2, y: c.height / 2, at: file.lastModified || Date.now() };
   setHeld(true);
   $("hint").textContent = "指で動かして、生き物を枠に合わせられます";
   layout();
@@ -221,9 +225,11 @@ function layout() {
 function capture() {
   const q = src && geometry();
   if (!q?.scale) return null;
-  const size = Math.max(1, Math.round(q.half * 2));
+  const from = Math.max(1, Math.round(q.half * 2));
+  // カメラの映像は記録のために大きく取るので、判定に渡す分は小さくして速さを保つ
+  const size = src.live ? Math.min(from, 640) : from;
   grab.width = grab.height = size;
-  g.drawImage(src.el, Math.round(q.x - q.half), Math.round(q.y - q.half), size, size, 0, 0, size, size);
+  g.drawImage(src.el, Math.round(q.x - q.half), Math.round(q.y - q.half), from, from, 0, 0, size, size);
   return { rgba: g.getImageData(0, 0, size, size).data, w: size, h: size };
 }
 
@@ -249,32 +255,33 @@ async function classifyOnce() {
 }
 async function loop() {
   for (;;) {
-    if (!held && !document.hidden && src?.live) await classifyOnce();
+    if (!held && !document.hidden && src?.live && !document.querySelector("dialog[open]")) await classifyOnce();
     await new Promise((r) => setTimeout(r, 120));
   }
 }
 
 function show(result, ms) {
+  last = result;
   const v = verdict(result);
   const kind = v !== "none" && v !== "sure" && result.kindP >= 0.6 && result.kind !== "その他" ? `${result.kind}のなかまです。` : "";
   $("status").textContent = kind + VERDICT[v] + (params.has("debug") ? `（${Math.round(ms)}ms sim ${result.items[0].sim.toFixed(3)}）` : "");
   const [first, ...rest] = result.items.map((i) => ({ ...i, s: bySci.get(i.sci) }));
-  const pct = (p) => (p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`);
   const best = $("best");
   best.replaceChildren();
   if (v !== "none") {
     const b = el("b", first.s.ja), i = el("i", first.s.sci);
-    best.append(b, i, el("span", `　${pct(first.p)}　${first.s.area}${first.s.note ? "　" + first.s.note : ""}`));
+    best.append(b, i, el("span", `　${percent(first.p)}　${first.s.area}${first.s.note ? "　" + first.s.note : ""}`));
   }
   $("others").replaceChildren(...(v === "none" ? [] : rest).map((r) => {
     const li = el("li"), m = el("span"), bar = el("i");
     m.className = "m";
     bar.style.width = `${r.p * 100}%`;
     m.append(bar);
-    li.append(el("span", r.s.ja), m, el("span", pct(r.p)));
+    li.append(el("span", r.s.ja), m, el("span", percent(r.p)));
     return li;
   }));
 }
+const percent = (p) => (p < 0.01 ? "<1%" : `${Math.round(p * 100)}%`);
 function el(tag, text) {
   const e = document.createElement(tag);
   if (text != null) e.textContent = text;
@@ -284,6 +291,8 @@ function el(tag, text) {
 function setHeld(h) {
   held = h;
   $("hold").textContent = src && !src.live ? "カメラに戻る" : h ? (src ? "再開" : "カメラを開く") : "止める";
+  $("shutter").textContent = src && !src.live ? "記録に残す" : "撮影";
+  $("shutter").disabled = !src;
 }
 $("hold").onclick = async () => {
   if (!src || !src.live) return openCamera();
@@ -319,13 +328,216 @@ for (const t of ["pointerup", "pointercancel"]) {
   $("stage").addEventListener(t, () => { if (drag) { drag = null; classifyOnce(); } });
 }
 
+// ---- 撮影と記録 ----
+const nameOf = (sci) => bySci.get(sci)?.ja;
+const titleOf = (r) => (r.sci && nameOf(r.sci)) || r.name;
+const when = (at) => new Date(at).toLocaleString("ja-JP", { year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
+let records = [], groups = { unnamed: [], found: [] };
+
+async function refreshRecords() {
+  try { records = await allRecords(); } catch (e) { console.warn("records", e); }
+  groups = groupRecords(records, nameOf);
+  $("count").textContent = groups.found.length || "";
+  $("albumFromPrep").hidden = !records.length;
+}
+
+/** 表示しなくなったら URL を手放す。写真が増えてもメモリに残さないため。 */
+function picture(bytes, urls, alt) {
+  const img = el("img"), url = URL.createObjectURL(new Blob([bytes], { type: "image/jpeg" }));
+  urls.push(url);
+  img.src = url;
+  img.alt = alt;
+  return img;
+}
+const release = (urls) => { for (const u of urls.splice(0)) URL.revokeObjectURL(u); };
+
+function jpeg(sx, sy, sw, sh, w, h, quality) {
+  const c = el("canvas");
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  c.getContext("2d").drawImage(src.el, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  return new Promise((ok, ng) => c.toBlob((b) => {
+    c.width = c.height = 0; // iPhone は canvas のメモリをなかなか返さない
+    b ? ok(b.arrayBuffer()) : ng(new Error("写真にできませんでした"));
+  }, "image/jpeg", quality));
+}
+/** カメラは画面に見えている範囲、選んだ写真は全体を残す。小さな絵は枠の中だけ。 */
+async function takeShot() {
+  const q = geometry(), st = $("stage");
+  if (!q.scale) throw new Error("映像がまだ来ていません");
+  let photo;
+  if (src.live) {
+    const w = Math.min(q.w, st.clientWidth / q.scale), h = Math.min(q.h, st.clientHeight / q.scale);
+    photo = jpeg(q.x - w / 2, q.y - h / 2, w, h, w, h, 0.9);
+  } else photo = jpeg(0, 0, q.w, q.h, q.w, q.h, 0.9);
+  const thumb = jpeg(q.x - q.half, q.y - q.half, q.half * 2, q.half * 2, 320, 320, 0.8);
+  return { photo: await photo, thumb: await thumb };
+}
+
+$("shutter").onclick = async () => {
+  if (!src) return;
+  const from = src;
+  let rec = records.find((r) => r.id === from.saved);
+  $("shutter").disabled = true;
+  try {
+    if (!rec) {
+      const at = from.at ?? Date.now();
+      const candidates = (last?.items ?? []).map(({ sci, p }) => ({ sci, p }));
+      const { photo, thumb } = await takeShot();
+      rec = { id: crypto.randomUUID(), at, sci: null, name: null, candidates, thumb };
+      await addRecord(rec, photo);
+      if (!from.live) from.saved = rec.id;
+      navigator.storage?.persist?.().catch(() => {});
+      await refreshRecords();
+    }
+  } catch (e) {
+    toast(`写真を残せませんでした（${e.message || e}）`);
+    return;
+  } finally { $("shutter").disabled = !src; }
+  const before = new Set(groups.found.map((f) => f.name));
+  const done = await askName(rec, "写真を残しました。名前はあとからでも選べます。");
+  if (done === "deleted") { from.saved = undefined; toast("写真を消しました"); }
+  else if (done === "named") toast(before.has(titleOf(rec)) ? `${titleOf(rec)}を記録しました` : `${titleOf(rec)}を見つけました。${groups.found.length}種類めです`);
+  smooth.clear();
+};
+
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4000);
+}
+
+/** 名前を選んでもらう。"named"、"deleted"、選ばずに閉じたら undefined を返す。 */
+function askName(rec, note) {
+  const urls = [], d = $("namer");
+  let done;
+  const choose = async (name) => {
+    try {
+      Object.assign(rec, name);
+      await putRecord(rec);
+      await refreshRecords();
+      done = "named";
+      d.close();
+    } catch (e) { $("namerNote").textContent = `記録できませんでした（${e.message || e}）`; }
+  };
+  const button = (label, sub, name) => {
+    const b = el("button", label);
+    if (sub) b.append(el("small", sub));
+    b.onclick = () => choose(name);
+    return b;
+  };
+  $("namerNote").textContent = note;
+  const img = picture(rec.thumb, urls, "残した写真");
+  $("namerPhoto").src = img.src;
+  $("candidates").replaceChildren(...rec.candidates.filter((c) => bySci.has(c.sci))
+    .map((c) => button(nameOf(c.sci), percent(c.p), { sci: c.sci, name: nameOf(c.sci) })));
+  const search = () => {
+    const text = $("nameInput").value.trim(), q = text.toLowerCase();
+    const hits = !q ? [] : species.filter((s) => [s.ja, s.sci, s.en].some((t) => t.toLowerCase().includes(q))).slice(0, 8);
+    const list = hits.map((s) => button(s.ja, s.area, { sci: s.sci, name: s.ja }));
+    if (text && !hits.some((s) => s.ja === text)) list.push(button(`「${text}」として記録する`, "一覧にない名前", toName(text, species)));
+    $("nameHits").replaceChildren(...list);
+  };
+  $("nameInput").value = "";
+  $("nameInput").oninput = search;
+  search();
+  $("nameLater").onclick = () => d.close();
+  $("discard").onclick = async () => { if (await remove(rec)) { done = "deleted"; d.close(); } };
+  d.showModal();
+  d.scrollTop = 0;
+  return new Promise((ok) => d.addEventListener("close", () => { release(urls); ok(done); }, { once: true }));
+}
+async function remove(rec) {
+  if (!confirm("この写真と記録を消しますか？ 元に戻せません。")) return false;
+  try { await deleteRecord(rec.id); } catch (e) { alert(`消せませんでした（${e.message || e}）`); return false; }
+  await refreshRecords();
+  return true;
+}
+
+const thumbs = [];
+function drawRecords() {
+  release(thumbs);
+  const { unnamed, found } = groups;
+  $("recordsNote").textContent = records.length
+    ? `${found.length}種類、写真${records.length}枚`
+    : "まだ記録がありません。生き物を枠に入れて「撮影」を押すと、ここに残ります。";
+  const card = (r, title, sub, open) => {
+    const b = el("button");
+    b.append(picture(r.thumb, thumbs, ""), el("b", title), el("small", sub));
+    b.onclick = open;
+    return b;
+  };
+  $("unnamed").hidden = !unnamed.length;
+  $("unnamed").querySelector(".grid").replaceChildren(...unnamed.map((r) => card(r, "名前はまだ", when(r.at), () => showDetail((x) => x.id === r.id))));
+  $("found").hidden = !found.length;
+  $("found").querySelector(".grid").replaceChildren(...found.map((f) =>
+    card(f.records[0], f.name, f.records.length > 1 ? `${f.records.length}枚` : when(f.records[0].at), () => showDetail((x) => titleOf(x) === f.name))));
+}
+
+/** pick に合う記録を1枚ずつ大きく見せる。名前を変えたり消したりして1枚もなくなったら閉じる。 */
+const shots = [];
+let drawing = 0;
+async function drawDetail(pick) {
+  const turn = ++drawing, list = records.filter(pick);
+  release(shots);
+  $("shots").replaceChildren();
+  if (!list.length) { $("detail").close(); return; }
+  const title = titleOf(list[0]), s = bySci.get(list[0].sci);
+  $("detailName").textContent = title || "名前はまだ";
+  $("detailInfo").textContent = s ? `${s.sci}　${s.area}` : "";
+  for (const r of list) {
+    let bytes;
+    try { bytes = await readPhoto(r.id); } catch (e) { console.warn("photo", e); }
+    if (turn !== drawing) return; // 読んでいる間に描き直しが始まった
+    const box = el("figure"), act = el("div"), rename = el("button", titleOf(r) ? "名前を変える" : "名前を選ぶ"), del = el("button", "消す");
+    rename.onclick = async () => { if (await askName(r, titleOf(r) ? `いまの名前: ${titleOf(r)}` : "")) await drawDetail(pick); };
+    del.onclick = async () => { if (await remove(r)) await drawDetail(pick); };
+    act.append(rename);
+    if (bytes) {
+      const save = el("button", "書き出す");
+      save.onclick = () => exportPhoto(bytes, fileName(titleOf(r), r.at));
+      act.append(save);
+      box.append(picture(bytes, shots, title || "名前がまだの写真"));
+    } else box.append(el("p", "写真を読めませんでした"));
+    act.append(del);
+    box.append(el("figcaption", when(r.at)), act);
+    $("shots").append(box);
+  }
+}
+function showDetail(pick) {
+  $("detail").showModal();
+  $("detail").scrollTop = 0;
+  drawDetail(pick);
+}
+/** 共有メニューを開く（iPhone では「画像を保存」で写真アプリに入る）。使えなければダウンロードする。 */
+async function exportPhoto(bytes, name) {
+  const file = new File([bytes], name, { type: "image/jpeg" });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = el("a"), url = URL.createObjectURL(file);
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+$("album").onclick = $("albumFromPrep").onclick = () => { drawRecords(); $("records").showModal(); $("records").scrollTop = 0; };
+$("closeRecords").onclick = () => $("records").close();
+$("closeDetail").onclick = () => $("detail").close();
+$("detail").addEventListener("close", () => { drawing++; release(shots); $("shots").replaceChildren(); drawRecords(); });
+$("records").addEventListener("close", () => release(thumbs));
+
 // ---- 一覧 ----
 function drawBook(q) {
   const hit = species.filter((s) => !q || [s.ja, s.sci, s.en, s.note].some((t) => t.toLowerCase().includes(q)));
-  $("bookNote").textContent = `${species.length}件。シーパラが全種の一覧を出していないので、載っていない生き物もいます。`;
+  const found = new Set(records.map((r) => r.sci));
+  const n = species.filter((s) => found.has(s.sci)).length;
+  $("bookNote").textContent = `${species.length}件${n ? `のうち${n}件を見つけました` : ""}。シーパラが全種の一覧を出していないので、載っていない生き物もいます。`;
   $("species").replaceChildren(...hit.map((s) => {
     const li = el("li"), where = el("small", `${s.area}。${TIER[s.tier]}（${s.year}年）`);
-    li.append(el("b", s.ja), " ", el("i", s.sci), el("br"), where);
+    li.append(el("b", s.ja), " ", ...(found.has(s.sci) ? [el("mark", "見つけた"), " "] : []), el("i", s.sci), el("br"), where);
     for (const k of s.src) {
       const a = el("a", sources[k][0]);
       a.href = sources[k][1];
@@ -340,7 +552,7 @@ function drawBook(q) {
   }));
 }
 $("search").oninput = (e) => drawBook(e.target.value.trim().toLowerCase());
-$("list").onclick = $("listFromPrep").onclick = () => { showOffline(); $("book").showModal(); };
+$("list").onclick = $("listFromPrep").onclick = () => { showOffline(); drawBook($("search").value.trim().toLowerCase()); $("book").showModal(); };
 $("closeBook").onclick = () => $("book").close();
 
 boot().catch(fail);
